@@ -1,0 +1,8 @@
+﻿<Application x:Class="ETL.CodeReview.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Standard WPF resources - Material Design can be added later -->
+    </Application.Resources>
+</Application>

@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ETL.CodeReview.Domain\ETL.CodeReview.Domain.csproj" />
+    <ProjectReference Include="..\ETL.CodeReview.DataAccess\ETL.CodeReview.DataAccess.csproj" />
+    <ProjectReference Include="..\ETL.CodeReview.Parsers.IICS\ETL.CodeReview.Parsers.IICS.csproj" />
+    <ProjectReference Include="..\ETL.CodeReview.RulesEngine\ETL.CodeReview.RulesEngine.csproj" />
+  </ItemGroup>
+
+</Project>

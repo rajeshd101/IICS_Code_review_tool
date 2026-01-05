@@ -1,0 +1,173 @@
+﻿<Window x:Class="ETL.CodeReview.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ETL Code Review Tool" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#673AB7" Padding="16">
+            <Grid>
+                <TextBlock Text="ETL Code Review Tool" Foreground="White" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button x:Name="AboutButton" 
+                        Content="About" 
+                        Click="AboutButton_Click"
+                        Padding="12,6"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Background="#8E24AA"
+                        Foreground="White"
+                        BorderThickness="0"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <TabControl Grid.Row="1" Margin="8">
+            
+            <!-- Projects Tab -->
+            <TabItem Header="Projects">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                        <Button x:Name="CreateProjectButton" Content="NEW PROJECT" 
+                                Click="CreateProjectButton_Click"
+                                Padding="12,6"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="ImportZipButton" Content="IMPORT IICS ZIP" 
+                                Click="ImportZipButton_Click"
+                                IsEnabled="False"
+                                Padding="12,6"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="ConfigureRulesButton" Content="CONFIGURE RULES" 
+                                Click="ConfigureRulesButton_Click"
+                                Padding="12,6"
+                                Margin="0,0,8,0"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="ProjectsDataGrid" Grid.Row="1" 
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              SelectionChanged="ProjectsDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Platform" Binding="{Binding Platform}" Width="120"/>
+                            <DataGridTextColumn Header="Last Sync" Binding="{Binding LastMetadataSync, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" Width="150"/>
+                            <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd}'}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock x:Name="StatusText" Grid.Row="2" Margin="0,8,0,0" FontStyle="Italic"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Review Tab -->
+            <TabItem Header="Review">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Button x:Name="RunReviewButton" Grid.Row="0" Content="RUN REVIEW" 
+                            Click="RunReviewButton_Click"
+                            IsEnabled="False"
+                            Padding="12,6"
+                            Margin="0,0,0,16"/>
+
+                    <ProgressBar x:Name="ReviewProgressBar" Grid.Row="1" 
+                                 IsIndeterminate="True" 
+                                 Visibility="Collapsed"
+                                 Height="4"
+                                 Margin="0,0,0,16"/>
+
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <TextBox x:Name="ReviewLogTextBox" 
+                                 IsReadOnly="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas"
+                                 Background="#F5F5F5"
+                                 Padding="8"
+                                 BorderThickness="1"/>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- Results Tab -->
+            <TabItem Header="Results">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Summary Cards -->
+                    <UniformGrid Grid.Row="0" Rows="1" Columns="4" Margin="0,0,0,16">
+                        <Border BorderBrush="Gray" BorderThickness="1" Margin="4" Padding="16" Background="White">
+                            <StackPanel>
+                                <TextBlock Text="Total Violations" FontSize="12" Foreground="Gray"/>
+                                <TextBlock x:Name="TotalViolationsText" Text="0" FontSize="32" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border BorderBrush="Red" BorderThickness="1" Margin="4" Padding="16" Background="White">
+                            <StackPanel>
+                                <TextBlock Text="Errors" FontSize="12" Foreground="Red"/>
+                                <TextBlock x:Name="ErrorsText" Text="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
+                            </StackPanel>
+                        </Border>
+                        <Border BorderBrush="Orange" BorderThickness="1" Margin="4" Padding="16" Background="White">
+                            <StackPanel>
+                                <TextBlock Text="Warnings" FontSize="12" Foreground="Orange"/>
+                                <TextBlock x:Name="WarningsText" Text="0" FontSize="32" FontWeight="Bold" Foreground="Orange"/>
+                            </StackPanel>
+                        </Border>
+                        <Border BorderBrush="Blue" BorderThickness="1" Margin="4" Padding="16" Background="White">
+                            <StackPanel>
+                                <TextBlock Text="Info" FontSize="12" Foreground="Blue"/>
+                                <TextBlock x:Name="InfoText" Text="0" FontSize="32" FontWeight="Bold" Foreground="Blue"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+                        <Button x:Name="ExportExcelButton" Content="EXPORT TO EXCEL" 
+                                Click="ExportExcelButton_Click"
+                                IsEnabled="False"
+                                Padding="12,6"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="ExportCsvButton" Content="EXPORT TO CSV" 
+                                Click="ExportCsvButton_Click"
+                                IsEnabled="False"
+                                Padding="12,6"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="ViolationsDataGrid" Grid.Row="2" 
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="80"/>
+                            <DataGridTextColumn Header="Object Type" Binding="{Binding ObjectType}" Width="120"/>
+                            <DataGridTextColumn Header="Object Name" Binding="{Binding ObjectName}" Width="200"/>
+                            <DataGridTextColumn Header="Rule" Binding="{Binding RuleName}" Width="180"/>
+                            <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

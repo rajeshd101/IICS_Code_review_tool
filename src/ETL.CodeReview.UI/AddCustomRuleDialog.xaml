@@ -1,0 +1,124 @@
+<Window x:Class="ETL.CodeReview.UI.AddCustomRuleDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Custom Rule" Height="600" Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Create Custom Rule" FontSize="18" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <!-- Rule ID -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Rule ID *" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="RuleIdTextBox" 
+                     ToolTip="Unique identifier (e.g., CUSTOM-001)"/>
+        </StackPanel>
+
+        <!-- Rule Name -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="Rule Name *" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="RuleNameTextBox" 
+                     ToolTip="Descriptive name for the rule"/>
+        </StackPanel>
+
+        <!-- Category and Check Type -->
+        <Grid Grid.Row="3" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Category *" FontWeight="Bold" Margin="0,0,0,4"/>
+                <TextBox x:Name="CategoryTextBox" 
+                         ToolTip="e.g., Custom, Naming, Performance"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Check Type *" FontWeight="Bold" Margin="0,0,0,4"/>
+                <ComboBox x:Name="CheckTypeComboBox"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Severity -->
+        <StackPanel Grid.Row="4" Margin="0,0,0,12">
+            <TextBlock Text="Severity *" FontWeight="Bold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="SeverityComboBox"/>
+        </StackPanel>
+
+        <!-- Condition -->
+        <StackPanel Grid.Row="5" Margin="0,0,0,12">
+            <DockPanel>
+                <Button x:Name="HelpButton" Content="?" 
+                        Click="HelpButton_Click"
+                        Width="24" Height="24"
+                        DockPanel.Dock="Right"
+                        Margin="8,0,0,0"
+                        ToolTip="Show condition examples"/>
+                <TextBlock Text="Condition Expression *" FontWeight="Bold" Margin="0,0,0,4"/>
+            </DockPanel>
+            <TextBox x:Name="ConditionTextBox" 
+                     ToolTip="e.g., name.contains(&quot;temp&quot;)"
+                     FontFamily="Consolas"/>
+        </StackPanel>
+
+        <!-- Violation Message -->
+        <StackPanel Grid.Row="6" Margin="0,0,0,12">
+            <TextBlock Text="Violation Message *" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="MessageTextBox" 
+                     TextWrapping="Wrap"
+                     Height="50"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     ToolTip="Message shown when rule is violated"/>
+        </StackPanel>
+
+        <!-- Description -->
+        <StackPanel Grid.Row="7" Margin="0,0,0,12">
+            <TextBlock Text="Description" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="DescriptionTextBox" 
+                     TextWrapping="Wrap"
+                     Height="50"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     ToolTip="Detailed description of what this rule checks"/>
+        </StackPanel>
+
+        <!-- Recommendation -->
+        <StackPanel Grid.Row="8" Margin="0,0,0,12">
+            <TextBlock Text="Recommendation" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBox x:Name="RecommendationTextBox" 
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     ToolTip="How to fix the violation"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="9" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton" Content="ADD RULE" 
+                    Click="SaveButton_Click"
+                    Padding="12,6"
+                    Margin="0,0,8,0"
+                    Width="120"/>
+            <Button x:Name="CancelButton" Content="CANCEL" 
+                    Click="CancelButton_Click"
+                    Padding="12,6"
+                    Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
